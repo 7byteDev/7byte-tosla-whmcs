@@ -9,9 +9,7 @@ function sevenbytetosla_admin_config()
         'name' => 'TOSLA Payment Module v1.0', 'description' => 'Payment reporting, configuration and transaction management by 7byte.dev',
         'version' => '1.0.0', 'author' => '7byte.dev', 'language' => 'english',
         'fields' => array(
-            'credential_admin_ids' => array('FriendlyName' => 'Credential Manager Admin IDs', 'Type' => 'text', 'Size' => '50', 'Description' => 'Comma-separated WHMCS admin IDs allowed to change credentials, environment, and gateway configuration.'),
-            'refund_admin_ids' => array('FriendlyName' => 'Refund Manager Admin IDs', 'Type' => 'text', 'Size' => '50', 'Description' => 'Comma-separated WHMCS admin IDs allowed to cancel or refund payments.'),
-        ),
+            'credential_admin_ids' => array('FriendlyName' => 'Credential Manager Admin IDs', 'Type' => 'text', 'Size' => '50', 'Description' => 'Comma-separated WHMCS admin IDs allowed to change credentials, environment, and gateway configuration.'),        ),
     );
 }
 
@@ -59,9 +57,6 @@ function sevenbytetosla_admin_output($vars)
                 sevenbytetosla_save_setting('test_mode', $live ? '0' : '1');
                 sevenbytetosla_save_setting('live_enabled', $live ? '1' : '0');
                 $message = $live ? $strings['live_enabled'] : $strings['saved']; $messageType = $live ? 'warn' : 'ok';
-            } elseif ($postAction === 'reverse') {
-                sevenbytetosla_require_admin_capability(isset($vars['refund_admin_ids']) ? $vars['refund_admin_ids'] : '', 'refund');
-                $message = sevenbytetosla_reverse(); $action = 'transactions';
             }
         } catch (Throwable $e) { $message = $e->getMessage(); $messageType = 'warn'; }
     }
@@ -259,11 +254,6 @@ function sevenbytetosla_render_detail($s,$id,$base)
     if (!count($reversals)) { echo '<tr><td colspan="8"><div class="tsl-empty">None</div></td></tr>'; }
     foreach($reversals as $rev){ echo '<tr><td>'.htmlspecialchars($rev->operation,ENT_QUOTES,'UTF-8').'</td><td class="tsl-num">'.htmlspecialchars($rev->currency,ENT_QUOTES,'UTF-8').' '.htmlspecialchars($rev->amount,ENT_QUOTES,'UTF-8').'</td><td class="tsl-num">'.htmlspecialchars($rev->currency,ENT_QUOTES,'UTF-8').' '.htmlspecialchars($rev->ledger_amount,ENT_QUOTES,'UTF-8').'</td><td>'.sevenbytetosla_status_pill($rev->status).'</td><td>'.(int)$rev->admin_id.'</td><td class="tsl-mono">'.htmlspecialchars(substr($rev->provider_reference ? $rev->provider_reference : $rev->request_ref,0,10).'…',ENT_QUOTES,'UTF-8').'</td><td>'.htmlspecialchars($rev->reason,ENT_QUOTES,'UTF-8').'</td><td class="tsl-dim">'.htmlspecialchars($rev->created_at,ENT_QUOTES,'UTF-8').'</td></tr>'; }
     echo '</tbody></table></div></div>';
-}
-
-function sevenbytetosla_reverse()
-{
-    throw new RuntimeException('Addon initiated reversals are disabled. Use the native WHMCS invoice transaction refund action.');
 }
 
 function sevenbytetosla_admin_styles()
