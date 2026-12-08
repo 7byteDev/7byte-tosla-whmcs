@@ -1,0 +1,30 @@
+{
+  "schema": "1.0",
+  "type": "whmcs-gateways",
+  "name": "sevenbytetosla",
+  "license": "proprietary",
+  "category": "payments",
+  "description": {
+    "name": "TOSLA Payment Module",
+    "tagline": "Accept card payments via TOSLA's hosted 3-D Secure page for TRY, USD, EUR and GBP.",
+    "long": "Self-hosted WHMCS payment gateway for TOSLA (Aktif Bank). It opens a 3-D Secure session via the TOSLA Payment API and redirects the customer to TOSLA's hosted payment page, so card data never touches your server. The 3-D callback is verified with TOSLA's SHA-512 hash, the invoice is settled idempotently (keyed on orderId) only when MdStatus=1 and BankResponseCode=00, and native WHMCS refunds call the TOSLA refund API. Includes a branded admin dashboard with per-currency reporting. Test mode is enabled by default; live charging is an explicit opt-in.",
+    "features": [
+      "TOSLA hosted 3-D Secure payment page",
+      "SHA-512 request + callback hash verification",
+      "TRY, USD, EUR and GBP — with TRY instalments",
+      "Idempotent settlement keyed on orderId",
+      "Native WHMCS refund support (TOSLA refund API)",
+      "AES-256-GCM encrypted credential storage; branded admin dashboard"
+    ]
+  },
+  "support": {
+    "homepage": "https:\/\/7byte.dev\/",
+    "docs_url": "https:\/\/github.com\/7byteDev\/7byte-tosla-whmcs"
+  },
+  "authors": [
+    {
+      "name": "7byte.dev",
+      "homepage": "https:\/\/7byte.dev\/"
+    }
+  ]
+}
